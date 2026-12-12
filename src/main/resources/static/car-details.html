@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - DriveEasy</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .details-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .details-container img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .details-info h2 {
+            margin-bottom: 15px;
+        }
+
+        .details-info p {
+            margin: 12px 0;
+        }
+
+        .details-price {
+            color: #2563eb;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 700px) {
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">DriveEasy</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="details-container">
+
+    <div>
+        <img id="carImage"
+             src="https://placehold.co/600x400?text=Car"
+             alt="Car Image">
+    </div>
+
+    <div class="details-info">
+
+        <h2 id="carName">Loading...</h2>
+
+        <p><strong>Car Type:</strong> <span id="carType"></span></p>
+
+        <p><strong>Fuel Type:</strong> <span id="fuelType"></span></p>
+
+        <p><strong>Transmission:</strong> <span id="transmission"></span></p>
+
+        <p><strong>Location:</strong> <span id="location"></span></p>
+
+        <p><strong>Description:</strong></p>
+        <p id="description"></p>
+
+        <h2 class="details-price" id="price"></h2>
+
+        <p id="availability"></p>
+
+        <button id="bookButton" class="btn">
+            Book Now
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 DriveEasy. All rights reserved.</p>
+</footer>
+
+<script src="car-details.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DriveEasy</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (sessionStorage.getItem("adminLoggedIn") !== "true") {
+            window.location.replace("admin-login.html");
+        }
+    </script>
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <button class="btn" onclick="adminLogout()">Logout</button>
+        <h2 class="logo">DriveEasy Admin</h2>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="admin.html">Dashboard</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="admin-section">
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="admin-dashboard">
+
+        <div class="admin-card">
+            <h3>Total Cars</h3>
+            <h2 id="totalCars">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Bookings</h3>
+            <h2 id="totalBookings">0</h2>
+        </div>
+
+        <div class="admin-card">
+            <h3>Available Cars</h3>
+            <h2 id="availableCars">0</h2>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>Manage Cars</h2>
+
+    <button class="btn" onclick="showCarForm()">Add New Car</button>
+
+    <div id="carFormContainer" style="display:none;">
+
+        <h3 id="formTitle">Add New Car</h3>
+
+        <form id="carForm">
+
+            <input type="hidden" id="carId">
+
+            <label>Car Name</label>
+            <input type="text" id="carName" required>
+
+            <label>Brand</label>
+            <input type="text" id="brand" required>
+
+            <label>Car Type</label>
+            <select id="carType" required>
+                <option value="">Select Type</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="Hatchback">Hatchback</option>
+            </select>
+
+            <label>Fuel Type</label>
+            <select id="fuelType" required>
+                <option value="">Select Fuel</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric</option>
+                <option value="CNG">CNG</option>
+            </select>
+
+            <label>Transmission</label>
+            <select id="transmission" required>
+                <option value="">Select Transmission</option>
+                <option value="Manual">Manual</option>
+                <option value="Automatic">Automatic</option>
+            </select>
+
+            <label>Price Per Day</label>
+            <input type="number" id="pricePerDay" min="1" required>
+
+            <label>Location</label>
+            <input type="text" id="location" required>
+
+            <label>Image URL</label>
+            <input type="url" id="imageUrl">
+
+            <label>Description</label>
+            <textarea id="description"></textarea>
+
+            <label>Availability</label>
+            <select id="availability" required>
+                <option value="true">Available</option>
+                <option value="false">Unavailable</option>
+            </select>
+
+            <button type="submit" class="btn">Save Car</button>
+            <button type="button" class="btn"
+                    onclick="hideCarForm()">Cancel</button>
+
+        </form>
+
+    </div>
+
+    <h3>All Cars</h3>
+    <div id="adminCarContainer"></div>
+
+    <hr>
+
+    <h2>All Bookings</h2>
+    <div id="adminBookingContainer"></div>
+
+</section>
+
+<footer>
+    <p>© 2026 DriveEasy. All rights reserved.</p>
+</footer>
+
+<script src="admin.js"></script>
+
+</body>
+</html>

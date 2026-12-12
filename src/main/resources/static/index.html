@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveEasy - Car Rental</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<header>
+    <nav class="navbar">
+        <h2 class="logo">DriveEasy</h2>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#cars">Browse Cars</a></li>
+            <li><a href="my-bookings.html">My Bookings</a></li>
+            <li><a href="admin-login.html">Admin</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Find Your Perfect Ride</h1>
+        <p>Rent your favourite car easily with DriveEasy.</p>
+    </div>
+</section>
+
+<!-- Search and Filter Section -->
+<section class="search-section">
+
+    <h2>Find Your Car</h2>
+
+    <div class="filter-fields">
+
+        <input type="text"
+               id="location"
+               placeholder="Enter Location">
+
+        <input type="date"
+               id="pickupDate"
+               placeholder="Pickup Date">
+
+        <input type="date"
+               id="returnDate"
+               placeholder="Return Date">
+
+        <select id="carType">
+            <option value="">All Car Types</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Hatchback">Hatchback</option>
+        </select>
+
+        <select id="fuelType">
+            <option value="">All Fuel Types</option>
+            <option value="Petrol">Petrol</option>
+            <option value="Diesel">Diesel</option>
+            <option value="Electric">Electric</option>
+            <option value="CNG">CNG</option>
+        </select>
+
+        <input type="number"
+               id="minPrice"
+               placeholder="Minimum Price">
+
+        <input type="number"
+               id="maxPrice"
+               placeholder="Maximum Price">
+
+        <button type="button"
+                id="searchBtn"
+                class="btn">
+            Search Cars
+        </button>
+
+        <button type="button"
+                id="resetFilters"
+                class="btn">
+            Reset Filters
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Available Cars -->
+<section class="cars-section" id="cars">
+
+    <h2>Available Cars</h2>
+
+    <div id="carContainer" class="car-container">
+        <p>Loading cars...</p>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 DriveEasy. All rights reserved.</p>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
